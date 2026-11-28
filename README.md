@@ -1,7 +1,8 @@
 # graphWriter
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/siherrmann/graphWriter.svg)](https://pkg.go.dev/github.com/siherrmann/graphWriter)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/siherrmann/graphWriter/blob/master/LICENSE)
+[![Go Coverage](https://github.com/siherrmann/graphWriter/wiki/coverage.svg)](https://raw.githack.com/wiki/siherrmann/graphWriter/coverage.html)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/siherrmann/graphWriter/blob/main/LICENSE)
 
 A small, LLM-friendly text language for a graph of nodes, edges and groups — plus the lexer/parser and writer that convert between it and plain Go structs.
 
@@ -82,7 +83,7 @@ E <from> <to> [<key>=<value>;<key>=<value>...]
 
 - `-` is the empty/absent sentinel (e.g. a group with no parent).
 - Blank lines and unrecognized leading tags are skipped rather than erroring.
-- A malformed line (a required field missing, an attribute with no `=`) is collected as part of `Parse`'s returned error, but parsing continues — the returned `model.Graph` still carries everything that *did* parse.
+- A malformed line (a required field missing, an attribute with no `=`) is collected as part of `Parse`'s returned error, but parsing continues — the returned `model.Graph` still carries everything that _did_ parse.
 - `Write` always emits `T`, `S`, then `A`s, `G`s, `N`s, `D`s, `M`s, `E`s, in that order, with every attribute/metadata map in sorted-key order — the same graph always produces byte-identical output.
 - `M` sets entries in a `Node`'s `Metadata` map, a second map kept deliberately apart from `Attributes` — see "Metadata vs. Attributes" below. An `M` line for a node ID that isn't (yet) declared is a parse error.
 
