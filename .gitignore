@@ -1,0 +1,18 @@
+# Test binaries and coverage
+*.test
+coverage.out
+coverage.html
+
+# Go workspaces
+go.work
+go.work.sum
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+._*
