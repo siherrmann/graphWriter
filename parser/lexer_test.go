@@ -238,6 +238,15 @@ func TestLexer_NextToken(t *testing.T) {
 			},
 		},
 		{
+			name:  "A non-ASCII tag whose low byte is G is an unknown tag",
+			input: "Ň a b c",
+			want: []tokenPair{
+				{model.LEXER_TAG, "Ň"},
+				{model.LEXER_REST, "a b c"},
+				{model.LEXER_EOF, ""},
+			},
+		},
+		{
 			name:  "Spaces where a word is expected are no empty word",
 			input: "N  ",
 			want:  []tokenPair{{model.LEXER_TAG, "N"}, {model.LEXER_EOF, ""}},

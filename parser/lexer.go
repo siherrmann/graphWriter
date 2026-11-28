@@ -8,7 +8,7 @@ import (
 
 // wordsBeforeRest is how many words a line's tag expects before the rest of the line. Any other
 // tag expects none, so its whole line is one REST the parser can skip.
-var wordsBeforeRest = map[byte]int{
+var wordsBeforeRest = map[rune]int{
 	'G': 2, // <id> <parent-or-"-">, then the label
 	'N': 1, // <id>, then the attribute list
 	'E': 2, // <from> <to>, then the attribute list
@@ -73,7 +73,7 @@ func (l *Lexer) NextToken() model.Token {
 		start := l.position
 		tag := l.char
 		l.readChar()
-		l.wordsRemaining = wordsBeforeRest[byte(tag)]
+		l.wordsRemaining = wordsBeforeRest[tag]
 		return model.Token{Type: model.LEXER_TAG, Literal: string(tag), Line: l.line, Start: start, End: start + 1}
 	}
 
