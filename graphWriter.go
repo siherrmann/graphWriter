@@ -1,12 +1,7 @@
-// Package graphWriter is a small, LLM-friendly text language for a graph
-// of nodes, edges, and optional groups -- plus the parser and writer that
-// convert between it and model.Graph. It exists so a caller can build a
-// graph from plain Go data (nodes, edges, ...), get back one compact
-// string for it, hand that string to a frontend or an LLM, and parse
-// whatever comes back into the same structured shape -- see the model
-// package's doc comments for why nodes/edges carry a generic Attributes
-// map rather than any fixed schema, and why edges are always pairwise
-// (never hyperedges).
+// Package graphWriter is a small, LLM-friendly text language for a graph of nodes, edges and
+// groups, with the parser and writer that convert between it and model.Graph. A caller builds a
+// graph from plain Go data, writes it as one compact string for a frontend or an LLM, and parses
+// what comes back into the same shape.
 package graphWriter
 
 import (
@@ -44,26 +39,42 @@ func Write(g model.Graph) string {
 		fmt.Fprintf(&sb, "G %s %s %s\n", group.ID, dashIfEmpty(group.Parent), group.Label)
 	}
 	for _, node := range g.Nodes {
-		sb.WriteString("N " + node.ID + optionalAttributeSuffix(node.Attributes) + "\n")
+		sb.WriteString("N ")
+		sb.WriteString(node.ID)
+		sb.WriteString(optionalAttributeSuffix(node.Attributes))
+		sb.WriteString("\n")
 	}
 
 	for _, group := range g.Groups {
 		if group.Description != "" {
-			sb.WriteString("D " + group.ID + " " + parser.EscapeText(group.Description) + "\n")
+			sb.WriteString("D ")
+			sb.WriteString(group.ID)
+			sb.WriteString(" ")
+			sb.WriteString(parser.EscapeText(group.Description))
+			sb.WriteString("\n")
 		}
 	}
 	for _, node := range g.Nodes {
 		if node.Description != "" {
-			sb.WriteString("D " + node.ID + " " + parser.EscapeText(node.Description) + "\n")
+			sb.WriteString("D ")
+			sb.WriteString(node.ID)
+			sb.WriteString(" ")
+			sb.WriteString(parser.EscapeText(node.Description))
+			sb.WriteString("\n")
 		}
 	}
 	for _, node := range sortedNodesByID(g.Nodes) {
 		if len(node.Metadata) > 0 {
-			sb.WriteString("M " + node.ID + optionalAttributeSuffix(node.Metadata) + "\n")
+			sb.WriteString("M ")
+			sb.WriteString(node.ID)
+			sb.WriteString(optionalAttributeSuffix(node.Metadata))
+			sb.WriteString("\n")
 		}
 	}
 	for _, edge := range g.Edges {
-		sb.WriteString(fmt.Sprintf("E %s %s", edge.From, edge.To) + optionalAttributeSuffix(edge.Attributes) + "\n")
+		sb.WriteString(fmt.Sprintf("E %s %s", edge.From, edge.To))
+		sb.WriteString(optionalAttributeSuffix(edge.Attributes))
+		sb.WriteString("\n")
 	}
 
 	return sb.String()

@@ -8,9 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// tokenPair is a token reduced to just what these tests care about --
-// Type and Literal, ignoring the Line/Start/End position fields so the
-// expectations below stay readable rather than brittle.
+// tokenPair is a token without its position, so the expectations stay readable.
 type tokenPair struct {
 	Type    model.TokenType
 	Literal string

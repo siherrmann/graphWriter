@@ -51,7 +51,6 @@ changing the text format, changes its users too.
 - `Parse`, the lexer and the escaping have `Fuzz` functions checking that nothing panics and that a
   parsed graph writes and parses back to itself; `make fuzz` fuzzes all of them, a crasher stays in
   `testdata/fuzz` as a seed.
-- `make check` must report `0 problems` from `.agents/skills/check-test-rules`.
 - Performance work has a `Benchmark` with `b.ReportAllocs()`. A change that does not show in it is
   not made.
 

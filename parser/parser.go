@@ -11,12 +11,8 @@ import (
 	"github.com/siherrmann/graphWriter/model"
 )
 
-// Parser holds a Lexer, collected errors, and the current/peek tokens.
-// Parser methods iterate through tokens and build a model.Graph directly
-// -- unlike validator's boolean-expression grammar, graphWriter's grammar
-// is flat (one directive per line), so there's no separate AST layer
-// between tokens and the result. Mirrors validator's parser.Parser shape
-// otherwise (NewParser/nextToken/Errors/parseError).
+// Parser builds a model.Graph from the tokens of a Lexer. The language has one directive per
+// line, so there is no syntax tree between the tokens and the graph.
 type Parser struct {
 	lexer        *Lexer
 	errors       []string
@@ -277,7 +273,7 @@ func dashToEmpty(s string) string {
 	return s
 }
 
-// findNode returns the first node of g with the given id, or nil.
+// findNode returns the node of g with the given id, or nil.
 func findNode(g *model.Graph, id string) *model.Node {
 	for i := range g.Nodes {
 		if g.Nodes[i].ID == id {
@@ -287,7 +283,7 @@ func findNode(g *model.Graph, id string) *model.Node {
 	return nil
 }
 
-// findGroup returns the first group of g with the given id, or nil.
+// findGroup returns the group of g with the given id, or nil.
 func findGroup(g *model.Graph, id string) *model.Group {
 	for i := range g.Groups {
 		if g.Groups[i].ID == id {

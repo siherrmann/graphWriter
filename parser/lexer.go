@@ -6,27 +6,18 @@ import (
 	"github.com/siherrmann/graphWriter/model"
 )
 
-// wordsBeforeRest is how many space-delimited model.LEXER_WORD fields a
-// line's tag expects before its trailing model.LEXER_REST -- e.g. "G <id>
-// <parent> <label...>" expects 2 words before the label starts. A tag not
-// in this map (including every unrecognized tag) expects 0 words: the
-// whole remainder of the line is just read as REST so Parser can skip the
-// line uniformly, per the language's "unknown lines are skipped" rule.
+// wordsBeforeRest is how many words a line's tag expects before the rest of the line. Any other
+// tag expects none, so its whole line is one REST the parser can skip.
 var wordsBeforeRest = map[byte]int{
-	'G': 2, // <id> <parent-or-"-">, then label
-	'N': 1, // <id>, then attribute list
-	'E': 2, // <from> <to>, then attribute list
-	'M': 1, // <node-id>, then metadata list -- see model.Node's own doc comment
-	'D': 1, // <node-or-group-id>, then a description -- see model.Node's Description
+	'G': 2, // <id> <parent-or-"-">, then the label
+	'N': 1, // <id>, then the attribute list
+	'E': 2, // <from> <to>, then the attribute list
+	'M': 1, // <node-id>, then the metadata list
+	'D': 1, // <node-or-group-id>, then the description
 }
 
-// Lexer performs lexical analysis of one graphWriter document: a sequence
-// of newline-separated directive lines, each starting with a single-
-// character tag. It tokenizes line-shape (TAG/WORD/REST/NEWLINE/EOF); the
-// separate LexAttributes function tokenizes an N/E/A line's REST field
-// when Parser needs the "key=value;..." attributes inside it. Mirrors
-// validator's parser.Lexer (rune-based, position-tracked, readChar/
-// NextToken shape).
+// Lexer cuts a document into the tokens of its lines: TAG, WORDs, REST, NEWLINE and EOF.
+// LexAttributes splits a REST that holds an attribute list further.
 type Lexer struct {
 	input        []rune
 	char         rune
@@ -34,14 +25,9 @@ type Lexer struct {
 	nextPosition int
 	line         int
 
-	// atLineStart is true when the next token to produce is a line's
-	// leading TAG (or NEWLINE/EOF for a blank line) rather than a WORD/REST
-	// continuing the current line.
+	// atLineStart is true while the next token is a line's TAG.
 	atLineStart bool
-	// wordsRemaining is how many more model.LEXER_WORD tokens the current
-	// line's tag still expects before its REST -- set from
-	// wordsBeforeRest when a TAG is read, decremented as WORDs are
-	// emitted.
+	// wordsRemaining is how many WORDs the current line still expects before its REST.
 	wordsRemaining int
 }
 

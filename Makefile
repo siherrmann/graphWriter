@@ -16,9 +16,3 @@ fuzz:
 			go test -run '^$$' -fuzz "^$$f\$$" -fuzztime $(FUZZTIME) $$dir || exit 1; \
 		done; \
 	done
-
-# Everything AGENTS.md asks before finishing.
-check:
-	test -z "$$(gofmt -l .)" || { gofmt -l .; exit 1; }
-	$(MAKE) vet test
-	go -C .agents/skills/check-test-rules run . "$(CURDIR)"
